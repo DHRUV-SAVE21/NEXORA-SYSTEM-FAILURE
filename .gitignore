@@ -1,0 +1,10 @@
+# IDE and System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Challenge Bug Guide (Confidential)
+MAINTAINER_BUGS.md
+SOLUTIONS.md
+context.md

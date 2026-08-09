@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA-Experience Discovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <aside id="sidebar">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <!-- Sleek Location Pin Icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <div class="logo-text">NEXORA</div>
+    </div>
+
+    <ul class="nav-links">
+      <li>
+        <a class="nav-item active" data-tab="discover">
+          <svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Discover</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="saved">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Saved</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="passes">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="4"/><line x1="8" y1="2" x2="8" y2="4"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>My Passes</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="avatar">DC</div>
+        <div class="user-info">
+          <div class="username">DJS Compute</div>
+          <div class="user-role">Beta Tester</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WINDOW -->
+  <main>
+    <header>
+      <!-- Mobile header icons -->
+      <button class="mobile-nav-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <div class="logo-text-mobile" style="display: none;">NEXORA</div>
+
+      <div class="user-profile-header" style="display: none;">
+        <div class="avatar" style="width: 30px; height: 30px; font-size: 11px;">DC</div>
+      </div>
+
+      <!-- Search bar -->
+      <div class="hero-search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-bar" class="search-input" placeholder="Search experiences, places, genres...">
+      </div>
+    </header>
+
+    <!-- DISCOVER TAB -->
+    <div id="discover-view" class="section-view active">
+      <!-- FEATURED HERO BANNER -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-tag">Featured Experience</span>
+          <h2 class="hero-title">Neon Nights-Live Tour</h2>
+          <p class="hero-description">The ultimate synthwave audio-visual journey returns. Secure your priority passes for Neo-Tokyo's largest interactive cybernetic concert arena before prices scale.</p>
+          <button class="btn-primary" id="hero-cta-btn" data-id="1">Get Passes</button>
+        </div>
+      </div>
+
+      <!-- GENRE FILTERS -->
+      <div class="filter-container" style="margin-top: 12px; margin-bottom: 8px;">
+        <div class="filter-capsule active" data-category="All">All</div>
+        <div class="filter-capsule" data-category="Music">Music</div>
+        <div class="filter-capsule" data-category="Technology">Technology</div>
+        <div class="filter-capsule" data-category="Design">Design</div>
+        <div class="filter-capsule" data-category="Sports">Sports</div>
+        <div class="filter-capsule" data-category="Wellness">Wellness</div>
+        <div class="filter-capsule" data-category="Art">Art</div>
+      </div>
+
+      <!-- EXPERIENCES GRID -->
+      <section>
+        <div class="section-title">Explore Experiences</div>
+        <div id="experiences-grid" class="cards-grid">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- SAVED TAB -->
+    <div id="saved-view" class="section-view">
+      <section>
+        <div class="section-title">Saved Experiences</div>
+        <div id="saved-grid" class="cards-grid">
+          <!-- Dynamically populated -->
+        </div>
+        <div id="saved-empty-state" class="empty-state" style="display: none;">
+          <svg class="empty-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <div class="empty-title">No saved experiences yet</div>
+          <div class="empty-text">Browse through Nexora's discover tab and click the heart icon on any experience to save it here.</div>
+          <button class="btn-primary" onclick="switchTab('discover')">Explore Events</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- MY PASSES TAB -->
+    <div id="passes-view" class="section-view">
+      <section style="max-width: 900px; margin: 0 auto; width: 100%;">
+        <div class="section-title">Your Booked Passes</div>
+        <div id="passes-list" class="passes-list">
+          <!-- Dynamically populated -->
+        </div>
+        <div id="passes-empty-state" class="empty-state" style="display: none;">
+          <svg class="empty-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="4"/><line x1="8" y1="2" x2="8" y2="4"/></svg>
+          <div class="empty-title">No passes booked yet</div>
+          <div class="empty-text">You haven't reserved passes for any experiences. Open details on an experience to book your entry.</div>
+          <button class="btn-primary" onclick="switchTab('discover')">Discover Shows</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- POPUP DETAILS MODAL -->
+  <div id="details-modal" class="modal-backdrop">
+    <div class="modal-content-box">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Details Modal">&times;</button>
+      
+      <div class="modal-header-image">
+        <img id="modal-img" src="" alt="">
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <span class="modal-category" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+
+        <div class="modal-meta-grid">
+          <div>
+            <div class="modal-meta-label">Schedule Date</div>
+            <div class="modal-meta-val" id="modal-date"></div>
+          </div>
+          <div>
+            <div class="modal-meta-label">Venue Location</div>
+            <div class="modal-meta-val" id="modal-location"></div>
+          </div>
+        </div>
+
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <!-- Ticket quantity panel -->
+        <div class="booking-panel">
+          <div class="quantity-controller">
+            <span class="qty-label">Quantity:</span>
+            <!-- Minus / Plus buttons -->
+            <button class="qty-btn" id="qty-decrement">-</button>
+            <span class="qty-val" id="qty-value">1</span>
+            <button class="qty-btn" id="qty-increment">+</button>
+          </div>
+
+          <div class="price-panel">
+            <div class="total-label">Total Amount</div>
+            <div class="total-val" id="modal-total-price">₹0</div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-secondary" id="modal-favorite-btn">Save to Favorites</button>
+          <button class="btn-primary" id="modal-book-btn">Book Entry Pass</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAD STATIC JAVASCRIPT LOGIC -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
