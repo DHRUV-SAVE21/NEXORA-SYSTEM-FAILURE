@@ -171,12 +171,14 @@ function renderExperiences() {
 
   // Filter local experience list
   const filtered = EXPERIENCES.filter(exp => {
+
+    // solved !!
     // Check Category Match
     // INTENTIONAL EASY JS FILTER BUG (Bug 3): Case mismatch during category filtering comparison.
     // selectedCategory stores the dataset category in camelcase/capitalized format (e.g. "Technology" or "Music"),
     // but the code converts exp.category to lowercase before comparison.
-    // This causes exp.category.toLowerCase() === selectedCategory to evaluate to false for all categories except "All".
-    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory;
+    // This causes exp.category.toLowerCase() === selectedCategory.toLowerCase() to evaluate to false for all categories except "All".
+    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory.toLowerCase();
     
     // Check Search Match
     const matchesSearch = exp.title.toLowerCase().includes(query) || 
@@ -387,8 +389,10 @@ function initModalListeners() {
   // However, there is no verification that e.target === e.currentTarget.
   // When a user clicks anywhere INSIDE the modal-content-box, the click bubbles up,
   // triggers this listener, and immediately calls closeDetailsModal().
-  detailsModal.addEventListener('click', () => {
-    closeDetailsModal();
+  detailsModal.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+      closeDetailsModal();
+    }
   });
 
   // Stop propagation *only* if developer fixes it.
@@ -488,7 +492,7 @@ function updateModalTotalPrice() {
   // currentExperience.price has currency character "₹" at beginning (e.g. "₹999").
   // JS's parseInt("₹999") evaluates to NaN.
   // Correct fix requires stripping non-digits: parseInt(price.replace(/[^\d]/g, ''), 10)
-  const basePrice = parseInt(currentExperience.price);
+  const basePrice = parseInt(currentExperience.price.replace(/[^\d]/g, ''), 10);
   
   const total = basePrice * count;
   
