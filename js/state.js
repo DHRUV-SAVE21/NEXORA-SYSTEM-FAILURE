@@ -92,6 +92,8 @@ function addBooking(id, quantity) {
  * NOTE: Contains intentional Hard JS Bug (Bug 5) in JavaScript state/localStorage sync.
  */
 function cancelBooking(experienceId) {
+  experienceId=Number(experienceId);
+  
   // INTENTIONAL BUG: experienceId is passed as a string from dataset (e.g. "1"),
   // but pass.experienceId is a number (e.g. 1).
   // The strict inequality !== checks both value and type, so "1" !== 1 evaluates to true.
