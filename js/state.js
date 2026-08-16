@@ -91,6 +91,8 @@ function addBooking(id, quantity) {
  * Cancel a booked pass.
  * NOTE: Contains intentional Hard JS Bug (Bug 5) in JavaScript state/localStorage sync.
  */
+/*
+ERROR 5
 function cancelBooking(experienceId) {
   // INTENTIONAL BUG: experienceId is passed as a string from dataset (e.g. "1"),
   // but pass.experienceId is a number (e.g. 1).
@@ -99,5 +101,15 @@ function cancelBooking(experienceId) {
   state.bookedPasses = state.bookedPasses.filter(pass => pass.experienceId !== experienceId);
   
   // Saves the unchanged array back to localStorage
+  saveStateToLocalStorage();
+}
+*/
+function cancelBooking(experienceId) {
+  const numId = Number(experienceId);
+
+  state.bookedPasses = state.bookedPasses.filter(
+    pass => pass.experienceId !== numId
+  );
+
   saveStateToLocalStorage();
 }
