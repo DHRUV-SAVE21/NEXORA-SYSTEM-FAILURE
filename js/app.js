@@ -176,7 +176,7 @@ function renderExperiences() {
     // selectedCategory stores the dataset category in camelcase/capitalized format (e.g. "Technology" or "Music"),
     // but the code converts exp.category to lowercase before comparison.
     // This causes exp.category.toLowerCase() === selectedCategory to evaluate to false for all categories except "All".
-    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory;
+    const matchesCategory = selectedCategory === 'All' || exp.category === selectedCategory; // Bug 3: Case mismatch: Remove .toLowerCase() from exp.category for correct comparison.
     
     // Check Search Match
     const matchesSearch = exp.title.toLowerCase().includes(query) || 
@@ -221,7 +221,7 @@ function renderExperiences() {
         </div>
         <h4 class="card-title">${exp.title}</h4>
         <div class="card-bottom">
-          <span class="card-price">${exp.price}</span>
+          <span class="card-price">${exp.price}</span> 
           <button class="btn-card-action btn-detail-action" data-id="${exp.id}">Details</button>
         </div>
       </div>
@@ -387,8 +387,10 @@ function initModalListeners() {
   // However, there is no verification that e.target === e.currentTarget.
   // When a user clicks anywhere INSIDE the modal-content-box, the click bubbles up,
   // triggers this listener, and immediately calls closeDetailsModal().
-  detailsModal.addEventListener('click', () => {
-    closeDetailsModal();
+  detailsModal.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {// fix: Only close if backdrop itself is clicked
+      closeDetailsModal();
+    }
   });
 
   // Stop propagation *only* if developer fixes it.
@@ -488,12 +490,11 @@ function updateModalTotalPrice() {
   // currentExperience.price has currency character "₹" at beginning (e.g. "₹999").
   // JS's parseInt("₹999") evaluates to NaN.
   // Correct fix requires stripping non-digits: parseInt(price.replace(/[^\d]/g, ''), 10)
-  const basePrice = parseInt(currentExperience.price);
-  
-  const total = basePrice * count;
-  
-  // Displays '₹NaN' on quantity increment/decrement action
-  modalTotalPriceElement.textContent = `₹${total}`;
+  const basePrice = parseInt(String(currentExperience.price).replace(/[^\d]/g, ''), 10);//fix: Ensure price is stripped of non-numeric characters before parsing
+  const safeBasePrice = Number.isNaN(basePrice) ? 0 : basePrice;
+  const total = safeBasePrice * count;
+
+  modalTotalPriceElement.textContent = formatCurrency(total);
 }
 
 function updateModalFavoriteButtonText() {

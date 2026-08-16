@@ -146,6 +146,7 @@
   }
   
   .hero-search-wrapper {
+    display: block;
     order: 4;
     width: 100%;
     margin-top: 8px;
@@ -199,13 +200,13 @@
  * We add this comment here ONLY as a maintainer note (will be removed/explained in MAINTAINER_BUGS.md)
  */
 @media (max-width: 576px) {
-  /* Buggy state: We are missing:
-   * .hero-search-wrapper {
-   *   width: 100% !important;
-   * }
-   * This omission is what causes the search bar to overflow the viewport width,
-   * triggering a horizontal scrollbar.
-   */
+
+  .hero-search-wrapper {
+    display: block;
+    max-width: 100%;
+  }
+
+  
   .modal-content-box {
     margin: 10px;
     border-radius: 12px;

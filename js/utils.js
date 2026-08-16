@@ -7,7 +7,7 @@
  * Format numeric value to Indian Rupee (INR) currency representation.
  */
 function formatCurrency(value) {
-  const amount = typeof value === 'string' ? parseFloat(value.replace(/[^\d.]/g, '')) : value;
+  const amount = typeof value === 'string' ? parseFloat(value.replace(/[^0-9]/g, '')) : value;
   if (isNaN(amount)) return '₹0';
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
