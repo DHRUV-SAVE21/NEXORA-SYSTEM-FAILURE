@@ -96,7 +96,7 @@ function cancelBooking(experienceId) {
   // but pass.experienceId is a number (e.g. 1).
   // The strict inequality !== checks both value and type, so "1" !== 1 evaluates to true.
   // Thus, the filter keeps ALL passes and deletes none from the state array.
-  state.bookedPasses = state.bookedPasses.filter(pass => pass.experienceId !== experienceId);
+  state.bookedPasses = state.bookedPasses.filter(pass => pass.experienceId !== Number(experienceId)); // Bug : Type mismatch in comparison (string vs number) causes no passes to be removed.
   
   // Saves the unchanged array back to localStorage
   saveStateToLocalStorage();
