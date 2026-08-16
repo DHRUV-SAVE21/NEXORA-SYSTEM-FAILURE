@@ -490,7 +490,10 @@ function updateModalTotalPrice() {
   // currentExperience.price has currency character "₹" at beginning (e.g. "₹999").
   // JS's parseInt("₹999") evaluates to NaN.
   // Correct fix requires stripping non-digits: parseInt(price.replace(/[^\d]/g, ''), 10)
-  const basePrice = parseInt(currentExperience.price);
+  const basePrice = parseInt(
+    currentExperience.price.replace(/[^\d]/g, ''),
+    10
+  );
 
   const total = basePrice * count;
 
