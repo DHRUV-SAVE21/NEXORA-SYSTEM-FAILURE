@@ -20,7 +20,7 @@ function loadStateFromLocalStorage() {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.SAVED);
     const booked = localStorage.getItem(STORAGE_KEYS.BOOKED);
-    
+
     state.savedExperiences = saved ? JSON.parse(saved) : [];
     state.bookedPasses = booked ? JSON.parse(booked) : [];
   } catch (err) {
@@ -69,7 +69,7 @@ function isSaved(id) {
 function addBooking(id, quantity) {
   const numId = Number(id);
   const qty = Number(quantity);
-  
+
   const existing = state.bookedPasses.find(pass => pass.experienceId === numId);
   if (existing) {
     existing.quantity += qty;
@@ -92,12 +92,11 @@ function addBooking(id, quantity) {
  * NOTE: Contains intentional Hard JS Bug (Bug 5) in JavaScript state/localStorage sync.
  */
 function cancelBooking(experienceId) {
-  // INTENTIONAL BUG: experienceId is passed as a string from dataset (e.g. "1"),
-  // but pass.experienceId is a number (e.g. 1).
-  // The strict inequality !== checks both value and type, so "1" !== 1 evaluates to true.
-  // Thus, the filter keeps ALL passes and deletes none from the state array.
-  state.bookedPasses = state.bookedPasses.filter(pass => pass.experienceId !== experienceId);
-  
-  // Saves the unchanged array back to localStorage
+  const numId = Number(experienceId);
+
+  state.bookedPasses = state.bookedPasses.filter(
+    pass => pass.experienceId !== numId
+  );
+
   saveStateToLocalStorage();
 }

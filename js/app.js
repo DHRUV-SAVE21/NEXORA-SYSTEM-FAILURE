@@ -46,12 +46,12 @@ let currentExperience = null;
 document.addEventListener('DOMContentLoaded', () => {
   // Load local state
   loadStateFromLocalStorage();
-  
+
   // Initialize navigation & listeners
   initNav();
   initSearchAndFilter();
   initModalListeners();
-  
+
   // Initial render
   renderExperiences();
   renderSavedExperiences();
@@ -82,11 +82,11 @@ function initNav() {
       e.preventDefault();
       const targetTab = item.dataset.tab;
       switchTab(targetTab);
-      
+
       // Highlight nav item
       navItems.forEach(nav => nav.classList.remove('active'));
       item.classList.add('active');
-      
+
       // Close sidebar drawer on mobile
       sidebar.classList.remove('mobile-active');
     });
@@ -95,12 +95,12 @@ function initNav() {
 
 function switchTab(tabId) {
   activeTab = tabId;
-  
+
   // Hide all sections, display the active one
   sectionViews.forEach(view => {
     view.classList.remove('active');
   });
-  
+
   const activeView = document.getElementById(`${tabId}-view`);
   if (activeView) {
     activeView.classList.add('active');
@@ -114,7 +114,7 @@ function switchTab(tabId) {
       nav.classList.remove('active');
     }
   });
-  
+
   // Sync views when switching tabs
   if (tabId === 'saved') {
     renderSavedExperiences();
@@ -176,12 +176,12 @@ function renderExperiences() {
     // selectedCategory stores the dataset category in camelcase/capitalized format (e.g. "Technology" or "Music"),
     // but the code converts exp.category to lowercase before comparison.
     // This causes exp.category.toLowerCase() === selectedCategory to evaluate to false for all categories except "All".
-    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory;
-    
+    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory.toLowerCase();
+
     // Check Search Match
-    const matchesSearch = exp.title.toLowerCase().includes(query) || 
-                          exp.location.toLowerCase().includes(query) ||
-                          exp.category.toLowerCase().includes(query);
+    const matchesSearch = exp.title.toLowerCase().includes(query) ||
+      exp.location.toLowerCase().includes(query) ||
+      exp.category.toLowerCase().includes(query);
 
     return matchesCategory && matchesSearch;
   });
@@ -248,7 +248,7 @@ function renderExperiences() {
  */
 function renderSavedExperiences() {
   savedGrid.innerHTML = '';
-  
+
   const savedList = EXPERIENCES.filter(exp => isSaved(exp.id));
 
   if (savedList.length === 0) {
@@ -347,7 +347,7 @@ function renderBookedPasses() {
       // Cancel button action listener
       passCard.querySelector('.btn-cancel-pass').addEventListener('click', (e) => {
         const passIdStr = e.target.dataset.id; // string representation from dataset, e.g. "1"
-        
+
         // Triggers the state update function in state.js
         cancelBooking(passIdStr);
 
@@ -356,7 +356,7 @@ function renderBookedPasses() {
         if (parentCard) {
           parentCard.remove();
           showToast("Booking pass cancelled successfully");
-          
+
           // Re-evaluate empty state display locally
           const remainingCards = passesList.querySelectorAll('.pass-card');
           if (remainingCards.length === 0) {
@@ -387,8 +387,10 @@ function initModalListeners() {
   // However, there is no verification that e.target === e.currentTarget.
   // When a user clicks anywhere INSIDE the modal-content-box, the click bubbles up,
   // triggers this listener, and immediately calls closeDetailsModal().
-  detailsModal.addEventListener('click', () => {
-    closeDetailsModal();
+  detailsModal.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+      closeDetailsModal();
+    }
   });
 
   // Stop propagation *only* if developer fixes it.
@@ -430,13 +432,13 @@ function initModalListeners() {
     e.stopPropagation(); // Stop bubbling to backdrop
     if (currentExperience) {
       const quantity = parseInt(qtyValueElement.textContent, 10);
-      
+
       // Add booking to state and localStorage
       addBooking(currentExperience.id, quantity);
-      
+
       closeDetailsModal();
       showToast(`Reserved ${quantity} entry ${quantity === 1 ? 'pass' : 'passes'}!`);
-      
+
       // Update displays
       renderBookedPasses();
     }
@@ -445,7 +447,7 @@ function initModalListeners() {
 
 function openDetailsModal(experience) {
   currentExperience = experience;
-  
+
   // Fill details
   modalImg.src = experience.image;
   modalImg.alt = experience.title;
@@ -457,10 +459,10 @@ function openDetailsModal(experience) {
 
   // Reset Quantity
   qtyValueElement.textContent = '1';
-  
+
   // Initial total price calculation
   updateModalTotalPrice();
-  
+
   // Set Favorite button label state
   updateModalFavoriteButtonText();
 
@@ -483,15 +485,16 @@ function updateModalTotalPrice() {
   if (!currentExperience) return;
 
   const count = parseInt(qtyValueElement.textContent, 10);
-  
+
   // INTENTIONAL MODERATE JS BUG (Bug 4): Ticket Total Price NaN calculation
   // currentExperience.price has currency character "₹" at beginning (e.g. "₹999").
   // JS's parseInt("₹999") evaluates to NaN.
   // Correct fix requires stripping non-digits: parseInt(price.replace(/[^\d]/g, ''), 10)
-  const basePrice = parseInt(currentExperience.price);
-  
+  const basePrice = parseInt(currentExperience.price.replace(/[^\d]/g, ''),
+    10);
+
   const total = basePrice * count;
-  
+
   // Displays '₹NaN' on quantity increment/decrement action
   modalTotalPriceElement.textContent = `₹${total}`;
 }
