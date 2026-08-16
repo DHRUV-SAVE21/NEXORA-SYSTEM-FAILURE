@@ -176,7 +176,7 @@ function renderExperiences() {
     // selectedCategory stores the dataset category in camelcase/capitalized format (e.g. "Technology" or "Music"),
     // but the code converts exp.category to lowercase before comparison.
     // This causes exp.category.toLowerCase() === selectedCategory to evaluate to false for all categories except "All".
-    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory;
+    const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory.toLowerCase();
 
     // Check Search Match
     const matchesSearch = exp.title.toLowerCase().includes(query) ||
