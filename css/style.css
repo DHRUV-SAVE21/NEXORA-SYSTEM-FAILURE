@@ -189,7 +189,8 @@ header {
 /* INTENTIONAL BUG 2: Fixed width on search wrapper that overflows on mobile views (<576px) */
 .hero-search-wrapper {
   position: relative;
-  width: 650px; /* INTENTIONAL RESPONSIVE LAYOUT BUG */
+  width: 100%;
+  max-width: 650px;
 }
 
 .search-input {
