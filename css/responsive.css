@@ -191,21 +191,7 @@
   }
 }
 
-/* INTENTIONAL BUG 2 (CSS RESPONSIVE LAYOUT OVERFLOW):
- * We intentionally DO NOT handle responsiveness for `.hero-search-wrapper`
- * at viewport width < 576px.
- * Normally, we should override `.hero-search-wrapper` to have `max-width: 100%`.
- * But by omitting it, the 650px fixed width from `style.css` stays active.
- * We add this comment here ONLY as a maintainer note (will be removed/explained in MAINTAINER_BUGS.md)
- */
 @media (max-width: 576px) {
-  /* Buggy state: We are missing:
-   * .hero-search-wrapper {
-   *   width: 100% !important;
-   * }
-   * This omission is what causes the search bar to overflow the viewport width,
-   * triggering a horizontal scrollbar.
-   */
   .modal-content-box {
     margin: 10px;
     border-radius: 12px;

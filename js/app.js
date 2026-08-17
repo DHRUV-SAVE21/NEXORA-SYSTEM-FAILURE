@@ -171,11 +171,6 @@ function renderExperiences() {
 
   // Filter local experience list
   const filtered = EXPERIENCES.filter(exp => {
-    // Check Category Match
-    // INTENTIONAL EASY JS FILTER BUG (Bug 3): Case mismatch during category filtering comparison.
-    // selectedCategory stores the dataset category in camelcase/capitalized format (e.g. "Technology" or "Music"),
-    // but the code converts exp.category to lowercase before comparison.
-    // This causes exp.category.toLowerCase() === selectedCategory to evaluate to false for all categories except "All".
     const matchesCategory = selectedCategory === 'All' || exp.category.toLowerCase() === selectedCategory;
     
     // Check Search Match
@@ -346,18 +341,14 @@ function renderBookedPasses() {
 
       // Cancel button action listener
       passCard.querySelector('.btn-cancel-pass').addEventListener('click', (e) => {
-        const passIdStr = e.target.dataset.id; // string representation from dataset, e.g. "1"
-        
-        // Triggers the state update function in state.js
+        const passIdStr = e.target.dataset.id;
         cancelBooking(passIdStr);
 
-        // UI OPTIMISTIC REMOVE: Removes card directly from DOM to pretend booking was cancelled successfully
         const parentCard = e.target.closest('.pass-card');
         if (parentCard) {
           parentCard.remove();
           showToast("Booking pass cancelled successfully");
-          
-          // Re-evaluate empty state display locally
+
           const remainingCards = passesList.querySelectorAll('.pass-card');
           if (remainingCards.length === 0) {
             passesEmptyState.style.display = 'flex';
@@ -382,17 +373,9 @@ function initModalListeners() {
     closeDetailsModal();
   });
 
-  // INTENTIONAL EASY HTML/JS BUG (Bug 1): Backdrop Bubbling Close
-  // An event listener is added to detailsModal (backdrop wrapper).
-  // However, there is no verification that e.target === e.currentTarget.
-  // When a user clicks anywhere INSIDE the modal-content-box, the click bubbles up,
-  // triggers this listener, and immediately calls closeDetailsModal().
   detailsModal.addEventListener('click', () => {
     closeDetailsModal();
   });
-
-  // Stop propagation *only* if developer fixes it.
-  // Intentionally omitting e.stopPropagation() inside modal content container.
 
   // Quantity controllers
   qtyDecrement.addEventListener('click', (e) => {
@@ -476,23 +459,17 @@ function closeDetailsModal() {
 }
 
 /**
- * Recalculates total price of pass based on count
- * Contains intentional Moderate JS Bug (Bug 4)
+ * Recalculates total price of pass based on quantity.
  */
 function updateModalTotalPrice() {
   if (!currentExperience) return;
 
   const count = parseInt(qtyValueElement.textContent, 10);
-  
-  // INTENTIONAL MODERATE JS BUG (Bug 4): Ticket Total Price NaN calculation
-  // currentExperience.price has currency character "₹" at beginning (e.g. "₹999").
-  // JS's parseInt("₹999") evaluates to NaN.
-  // Correct fix requires stripping non-digits: parseInt(price.replace(/[^\d]/g, ''), 10)
+
   const basePrice = parseInt(currentExperience.price);
-  
+
   const total = basePrice * count;
-  
-  // Displays '₹NaN' on quantity increment/decrement action
+
   modalTotalPriceElement.textContent = `₹${total}`;
 }
 
