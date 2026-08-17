@@ -1,4 +1,4 @@
-# NEXORA // SYSTEM FAILURE
+# NEXORA-SYSTEM FAILURE
 
 > **Something is broken. Find it. Fix it. Prove it.**
 
