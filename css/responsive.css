@@ -199,6 +199,9 @@
  * We add this comment here ONLY as a maintainer note (will be removed/explained in MAINTAINER_BUGS.md)
  */
 @media (max-width: 576px) {
+  .hero-search-wrapper {
+  width: 100% !important;
+}
   /* Buggy state: We are missing:
    * .hero-search-wrapper {
    *   width: 100% !important;
